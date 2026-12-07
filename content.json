@@ -1,0 +1,860 @@
+{
+ "site": {
+  "name": "Steven Carsch",
+  "nav": [
+   {
+    "label": "BenchTrail",
+    "href": "index.html#benchtrail"
+   },
+   {
+    "label": "Farside",
+    "href": "index.html#farside"
+   },
+   {
+    "label": "Skills",
+    "href": "index.html#skills"
+   },
+   {
+    "label": "Experience",
+    "href": "experience.html"
+   },
+   {
+    "label": "About me",
+    "href": "about.html"
+   }
+  ],
+  "footer": "Source code for both products is private. Descriptions here are high level on purpose.",
+  "loadError": "This page loads its words from content.json and couldn't read it. If you opened the file straight from your computer, view it through GitHub Pages or a local web server instead.",
+  "contact": {
+   "label": "Contact me",
+   "email": "scarsch1@outlook.com",
+   "subject": "Hello from your portfolio"
+  }
+ },
+ "home": {
+  "pageTitle": "Steven Carsch Portfolio",
+  "metaDescription": "Steven Carsch designs, builds and ships BenchTrail and Farside: the architecture, stack and methods behind each product.",
+  "headline": "I design and ship software for problems I've worked in.",
+  "intro": "Years at the counter and the bench of bike and ski shops led to BenchTrail. Checking on long jobs away from my desk led to Farside. I take each one from the problem to a shipped release: the plan, the architecture, the code review, the testing and the launch.",
+  "note": "Both products are live. Their code stays private, so this page shows how they're built instead.",
+  "buttons": [
+   {
+    "label": "About me",
+    "href": "about.html",
+    "style": ""
+   }
+  ],
+  "doorsLabel": "Scroll down, or pick one:",
+  "doors": [
+   {
+    "key": "bt",
+    "href": "#benchtrail",
+    "label": "Service software for bike and ski shops",
+    "title": "BenchTrail",
+    "sub": "Next.js, Supabase and Postgres security. In a shop pilot."
+   },
+   {
+    "key": "fs",
+    "href": "#farside",
+    "label": "Mac + iPad · peer-to-peer",
+    "title": "Farside",
+    "sub": "Swift, WebRTC and Cloudflare Workers. In beta."
+   }
+  ]
+ },
+ "matrix": {
+  "title": "Skills across both projects",
+  "skillHeading": "Skill",
+  "allLabel": "All",
+  "hint": "Select a tick to jump to where it's used.",
+  "groups": [
+   {
+    "id": "arch",
+    "label": "Architecture"
+   },
+   {
+    "id": "tech",
+    "label": "Technologies"
+   },
+   {
+    "id": "method",
+    "label": "Methods"
+   },
+   {
+    "id": "product",
+    "label": "Product"
+   }
+  ],
+  "rows": [
+   {
+    "name": "Database-enforced security",
+    "detail": "Row-level security isolates every shop",
+    "group": "arch",
+    "benchtrail": "bt-arch"
+   },
+   {
+    "name": "Layered app, one data layer",
+    "detail": "Screens never query the database directly",
+    "group": "arch",
+    "benchtrail": "bt-arch"
+   },
+   {
+    "name": "Multi-shop, multi-location data model",
+    "group": "arch",
+    "benchtrail": "bt-arch"
+   },
+   {
+    "name": "Peer-to-peer real-time video",
+    "detail": "WebRTC with an encrypted relay fallback",
+    "group": "arch",
+    "farside": "fs-arch"
+   },
+   {
+    "name": "Serverless signalling",
+    "detail": "Cloudflare Workers and Durable Objects",
+    "group": "arch",
+    "farside": "fs-arch"
+   },
+   {
+    "name": "Device-key trust, no accounts",
+    "detail": "Keys in the Secure Enclave, signed sessions",
+    "group": "arch",
+    "farside": "fs-arch"
+   },
+   {
+    "name": "TypeScript",
+    "group": "tech",
+    "benchtrail": "bt-stack",
+    "farside": "fs-stack"
+   },
+   {
+    "name": "Next.js 16 and React 19",
+    "group": "tech",
+    "benchtrail": "bt-stack"
+   },
+   {
+    "name": "Supabase: Postgres, Auth, Storage",
+    "group": "tech",
+    "benchtrail": "bt-stack"
+   },
+   {
+    "name": "Tailwind CSS and shadcn/ui",
+    "group": "tech",
+    "benchtrail": "bt-stack"
+   },
+   {
+    "name": "Swift and SwiftUI",
+    "group": "tech",
+    "farside": "fs-stack"
+   },
+   {
+    "name": "Cloudflare platform",
+    "detail": "Pages for both sites; Workers, D1 and TURN for Farside",
+    "group": "tech",
+    "benchtrail": "bt-stack",
+    "farside": "fs-stack"
+   },
+   {
+    "name": "Vercel hosting and PR previews",
+    "group": "tech",
+    "benchtrail": "bt-stack"
+   },
+   {
+    "name": "GitHub Actions CI",
+    "group": "tech",
+    "benchtrail": "bt-tests",
+    "farside": "fs-tests"
+   },
+   {
+    "name": "Written plan and numbered decision log",
+    "group": "method",
+    "benchtrail": "how",
+    "farside": "how"
+   },
+   {
+    "name": "AI-assisted development with written guardrails",
+    "group": "method",
+    "benchtrail": "how",
+    "farside": "how"
+   },
+   {
+    "name": "Test-first for permission rules",
+    "detail": "An allow test and a deny test before the feature",
+    "group": "method",
+    "benchtrail": "bt-tests"
+   },
+   {
+    "name": "Layered automated tests",
+    "detail": "Vitest, PGlite, Playwright",
+    "group": "method",
+    "benchtrail": "bt-tests",
+    "farside": "fs-tests"
+   },
+   {
+    "name": "Real-device testing",
+    "group": "method",
+    "farside": "fs-tests"
+   },
+   {
+    "name": "Small numbered releases by pull request",
+    "group": "method",
+    "benchtrail": "how",
+    "farside": "how"
+   },
+   {
+    "name": "Domain knowledge from the bench",
+    "group": "product",
+    "benchtrail": "benchtrail"
+   },
+   {
+    "name": "Scope discipline",
+    "detail": "Clear lines on what the product isn't",
+    "group": "product",
+    "benchtrail": "bt-scope"
+   },
+   {
+    "name": "Accessible, bilingual UI",
+    "detail": "High-contrast mode, English and Spanish",
+    "group": "product",
+    "benchtrail": "benchtrail"
+   },
+   {
+    "name": "Shop pilot and TestFlight beta",
+    "group": "product",
+    "benchtrail": "benchtrail",
+    "farside": "farside"
+   },
+   {
+    "name": "Marketing sites and SEO",
+    "group": "product",
+    "benchtrail": "benchtrail",
+    "farside": "farside"
+   }
+  ]
+ },
+ "projects": [
+  {
+   "id": "benchtrail",
+   "key": "bt",
+   "name": "BenchTrail",
+   "headlineRest": ", service software for bike and ski shops",
+   "tagline": "One record per bike, ski or board with its whole repair history, a schedule built from real bench hours, and line-by-line tracking from intake to pickup.",
+   "links": [
+    {
+     "label": "Visit benchtrail.com",
+     "href": "https://www.benchtrail.com",
+     "style": "bt"
+    },
+    {
+     "label": "Try the demo",
+     "href": "https://www.benchtrail.com/try/",
+     "style": ""
+    }
+   ],
+   "problemTitle": "The problem",
+   "problem": [
+    "Most independent shops track repairs on paper tags, a whiteboard and a point-of-sale system that was never built for service. Nobody can see what was done to a bike last season, the schedule is a guess, and \"is it ready?\" means a walk to the back.",
+    "I worked that counter and that bench, so the product starts from how a service department actually runs."
+   ],
+   "roleTitle": "My role",
+   "role": "Product owner, designer and lead engineer: scope, UX decisions, architecture, reviewing and approving every pull request, testing, releases, the pilot and the marketing site.",
+   "featuresTitle": "What it does",
+   "features": [
+    {
+     "title": "One record per item",
+     "text": "Specs and every past visit, so a tech sees the history first."
+    },
+    {
+     "title": "Scheduling from bench capacity",
+     "text": "Pick a ready-by date; it books the earliest day with hours to spare."
+    },
+    {
+     "title": "Bench to pickup",
+     "text": "Work ticked off line by line, photos, notes, and a log of who did what."
+    },
+    {
+     "title": "Sign-off where it matters",
+     "text": "Certification checks and PIN sign-off for safety work like bindings."
+    },
+    {
+     "title": "Built for the shop floor",
+     "text": "Big touch targets, a high-contrast Sunlight mode, status by word and icon."
+    },
+    {
+     "title": "Multi-location, two languages",
+     "text": "Each location keeps its own board, hours and prices; English and Spanish."
+    }
+   ],
+   "architecture": {
+    "columns": 3,
+    "start": "app",
+    "decisionLabel": "Decision",
+    "hint": "Select another part of the diagram to see how it fits.",
+    "nodes": [
+     {
+      "id": "dev",
+      "col": 1,
+      "row": 1,
+      "title": "Shop devices",
+      "sub": "Counter PC, tablet, phone",
+      "kicker": "Where it's used",
+      "heading": "Any browser on the shop floor",
+      "text": "Techs and counter staff use whatever device is at hand. The layout works at phone and desktop sizes, with large touch targets and a high-contrast mode for bright shops.",
+      "decision": "Web app, not native: nothing to install, works on the shop's existing hardware."
+     },
+     {
+      "id": "app",
+      "col": 2,
+      "row": 1,
+      "title": "Next.js app",
+      "sub": "Vercel",
+      "kicker": "The app",
+      "heading": "Next.js 16 on Vercel",
+      "text": "Every screen plus the server code that talks to the database. Pages stay thin, components never query data, and one data layer does every query with input validation.",
+      "decision": "No separate backend server, no ORM, one language. Fewer moving parts for a small team, and every change is easy to check against the layer rules."
+     },
+     {
+      "id": "db",
+      "col": 3,
+      "row": 1,
+      "title": "Supabase",
+      "sub": "Postgres, Auth, Storage",
+      "kicker": "Data and security",
+      "heading": "Security lives in the database",
+      "text": "Each shop's data is walled off with row-level security, with role-based and per-location access on top. Sensitive actions like sign-offs only run through database functions, and an append-only log records who did what.",
+      "decision": "If the app has a bug, the database still refuses the wrong request. Every rule has an allow test and a deny test."
+     },
+     {
+      "id": "site",
+      "col": 1,
+      "row": 2,
+      "title": "Marketing site",
+      "sub": "Cloudflare Pages",
+      "kicker": "Front door",
+      "heading": "benchtrail.com and the demo",
+      "text": "A static site in English and Spanish, with bike and ski pages and a click-through demo that runs in the browser on made-up data.",
+      "decision": "Kept separate from the app: fast, free to host, and it can't touch shop data."
+     },
+     {
+      "id": "ci",
+      "col": 2,
+      "row": 2,
+      "title": "GitHub",
+      "sub": "Pull requests, CI",
+      "kicker": "Delivery",
+      "heading": "Every change goes through a pull request",
+      "text": "Each pull request gets a live preview and runs linting, type checks, unit, database and browser tests, and a secret scan. Merging to main deploys.",
+      "decision": "Nothing deploys or changes a live database without me. Those steps stay manual."
+     }
+    ],
+    "edges": [
+     {
+      "from": "dev",
+      "to": "app",
+      "label": "HTTPS"
+     },
+     {
+      "from": "app",
+      "to": "db"
+     },
+     {
+      "from": "site",
+      "to": "app"
+     },
+     {
+      "from": "ci",
+      "to": "app",
+      "label": "deploys"
+     }
+    ]
+   },
+   "stackTitle": "Stack",
+   "stack": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Supabase Postgres",
+    "Row-level security",
+    "Supabase Auth and Storage",
+    "Tailwind CSS 4",
+    "shadcn/ui",
+    "zod",
+    "Vercel",
+    "Cloudflare Pages",
+    "GitHub Actions"
+   ],
+   "testsTitle": "Tests in layers",
+   "tests": [
+    {
+     "title": "Logic",
+     "text": "Helpers, validation, colour contrast"
+    },
+    {
+     "title": "Database",
+     "text": "Security rules and triggers on in-process Postgres"
+    },
+    {
+     "title": "Actions",
+     "text": "Every action refuses the wrong role, shop or a signed-out request"
+    },
+    {
+     "title": "Browser",
+     "text": "Whole workflows at phone and desktop sizes"
+    }
+   ],
+   "scopeTitle": "What it deliberately isn't",
+   "scope": "Not a point of sale, payments, inventory or rental system. Shops keep their POS, and BenchTrail does service well. Saying no kept a solo project shippable.",
+   "status": "Shipping in small numbered releases toward 1.0 for pilot shops.",
+   "label": "Service software for bike and ski shops"
+  },
+  {
+   "id": "farside",
+   "key": "fs",
+   "name": "Farside",
+   "headlineRest": ", your Mac from your iPad",
+   "tagline": "A Mac menu bar app and an iPad app for checking on long-running work from anywhere: full screen sharing plus a built-in terminal, peer-to-peer and encrypted.",
+   "links": [
+    {
+     "label": "Visit farsideapp.com",
+     "href": "https://farsideapp.com",
+     "style": "fs"
+    }
+   ],
+   "problemTitle": "The problem",
+   "problem": [
+    "Long jobs on a Mac, like builds and AI coding agents, stop to ask questions while you're away. Most remote desktop tools are built for IT support, with accounts, heavy clients and a cloud service in the middle of every session.",
+    "Farside aims for the opposite: tap your Mac on the iPad and see it, with nothing in between that can watch."
+   ],
+   "roleTitle": "My role",
+   "role": "Product owner, designer and lead engineer: the product and its security model, architecture and the decision log, building it one written step at a time, testing on real devices, the beta and the site.",
+   "featuresTitle": "What it does",
+   "features": [
+    {
+     "title": "Tap and see",
+     "text": "Full screen on the iPad with touch, keyboard and pointer control."
+    },
+    {
+     "title": "A terminal too",
+     "text": "SSH over the same paired connection, even while the Mac is locked."
+    },
+    {
+     "title": "Survives the move",
+     "text": "Sessions carry on between Wi-Fi and cellular."
+    },
+    {
+     "title": "Approved devices only",
+     "text": "You approve each iPad at the Mac. No accounts."
+    },
+    {
+     "title": "Free beta",
+     "text": "Through TestFlight, macOS 26 and iPadOS 26."
+    }
+   ],
+   "architecture": {
+    "columns": 3,
+    "start": "sig",
+    "decisionLabel": "Decision",
+    "hint": "Select another part of the diagram to see how it fits.",
+    "nodes": [
+     {
+      "id": "ipad",
+      "col": 1,
+      "row": 1,
+      "title": "iPad app",
+      "sub": "Swift, SwiftUI",
+      "kicker": "Client",
+      "heading": "The iPad app",
+      "text": "Shows the Mac's screen with touch, keyboard and pointer control, and opens a terminal. Built in SwiftUI, with UIKit for precise touch and keyboard handling.",
+      "decision": "Distributed through TestFlight during the beta."
+     },
+     {
+      "id": "mac",
+      "col": 3,
+      "row": 1,
+      "title": "Mac menu bar app",
+      "sub": "Swift, ScreenCaptureKit",
+      "kicker": "Host",
+      "heading": "The Mac app",
+      "text": "Captures the screen, encodes video in hardware, applies input from the iPad and connects the terminal to the Mac's own SSH server. It keeps the Mac awake on power so it stays reachable.",
+      "decision": "It needs screen recording and accessibility permissions, so it ships outside the Mac App Store."
+     },
+     {
+      "id": "sig",
+      "col": 2,
+      "row": 2,
+      "title": "Signalling service",
+      "sub": "Cloudflare Workers",
+      "kicker": "Introductions only",
+      "heading": "The server gets out of the way",
+      "text": "A small TypeScript service, one Durable Object per Mac, helps the two devices find each other. After that, screen, input and terminal travel directly between them.",
+      "decision": "The server never carries the screen, and because both devices sign every session it can't pose as either one."
+     },
+     {
+      "id": "relay",
+      "col": 2,
+      "row": 3,
+      "title": "Encrypted relay",
+      "sub": "Cloudflare TURN",
+      "kicker": "Fallback route",
+      "heading": "When there's no direct path",
+      "text": "Some networks block direct connections. Then traffic goes through a relay that passes encrypted data it can't read, using short-lived credentials.",
+      "decision": "Peer-to-peer first, relay only when needed: lower latency and less to trust."
+     },
+     {
+      "id": "keys",
+      "col": 1,
+      "row": 3,
+      "title": "Device keys",
+      "sub": "Secure Enclave",
+      "kicker": "Trust",
+      "heading": "Trust from devices, not accounts",
+      "text": "Each Mac and iPad holds a key in its Secure Enclave, never synced. You approve an iPad once, at the Mac, and only approved iPads can connect.",
+      "decision": "No accounts or passwords to leak, and nothing for a server to hand over."
+     }
+    ],
+    "edges": [
+     {
+      "from": "ipad",
+      "to": "mac",
+      "label": "encrypted peer-to-peer"
+     },
+     {
+      "from": "ipad",
+      "to": "sig",
+      "dashed": true
+     },
+     {
+      "from": "mac",
+      "to": "sig",
+      "dashed": true
+     },
+     {
+      "from": "ipad",
+      "to": "relay",
+      "dashed": true
+     },
+     {
+      "from": "mac",
+      "to": "relay",
+      "dashed": true
+     },
+     {
+      "from": "keys",
+      "to": "ipad"
+     }
+    ]
+   },
+   "stackTitle": "Stack",
+   "stack": [
+    "Swift",
+    "SwiftUI",
+    "UIKit",
+    "WebRTC",
+    "ScreenCaptureKit",
+    "VideoToolbox H.264",
+    "CryptoKit",
+    "Secure Enclave",
+    "SwiftTerm",
+    "SwiftNIO SSH",
+    "TypeScript",
+    "Cloudflare Workers",
+    "Durable Objects",
+    "Cloudflare TURN",
+    "Pages, D1, Turnstile"
+   ],
+   "testsTitle": "Testing",
+   "tests": [
+    {
+     "title": "Shared code",
+     "text": "Message handling, pairing and signature checks in fast unit tests"
+    },
+    {
+     "title": "Service",
+     "text": "Who may connect, pair and get relay access"
+    },
+    {
+     "title": "Build",
+     "text": "Both apps compile and the service type-checks on every change"
+    },
+    {
+     "title": "Real devices",
+     "text": "Latency, text sharpness, gestures and reconnecting, by hand"
+    }
+   ],
+   "scopeTitle": "Hard parts, kept small",
+   "scope": "Real-time video, networking and cryptography, done one step of a written plan at a time. Platform code for capture and encoding; a shared Swift package for the logic that needs to be right.",
+   "status": "Shipping numbered beta releases toward 1.0.",
+   "label": "Mac remote desktop + SSH for iPad",
+   "gate": {
+    "title": "Connect to Farside?",
+    "body": "Farside only connects devices you approve, so this section opens the same way. One tap, and nothing is shared.",
+    "deviceLabel": "This device",
+    "deviceValue": "Your browser",
+    "accept": "Connect",
+    "skip": "Just show me",
+    "connecting": "Connecting…",
+    "connected": "Connected."
+   }
+  }
+ ],
+ "how": {
+  "title": "How I build",
+  "intro": "The same loop runs both projects. AI coding tools give me speed; the plan, the rules and the review are mine, and they're what make the work something I can stand behind.",
+  "steps": [
+   {
+    "title": "Plan",
+    "sub": "in writing first",
+    "points": [
+     "A build plan with what's in and out of scope",
+     "A numbered decision log, so a choice is made once and referenced after",
+     "A plan to 1.0 broken into small releases"
+    ],
+    "example": "BenchTrail's UX decision log is past a hundred entries; Farside's architecture doc and decision log set the protocol and security model before code."
+   },
+   {
+    "title": "Set the rules",
+    "sub": "for every change",
+    "points": [
+     "Instruction files say where each kind of change belongs",
+     "Ask-first lines for new services, payments or anything risky",
+     "Nothing deploys or touches live data without my review"
+    ],
+    "example": "In BenchTrail, data access in the wrong layer gets sent back. In Farside, the logic that must be right lives in a shared package with its own tests."
+   },
+   {
+    "title": "Test first",
+    "sub": "where it matters",
+    "points": [
+     "Permission rules get an allow test and a deny test before the feature",
+     "Automated tests at several layers on every change",
+     "Hands-on checks for what tests can't see"
+    ],
+    "example": "BenchTrail runs logic, database, action, real-backend and browser tests. Farside adds testing on a real Mac and iPad for latency and gestures."
+   },
+   {
+    "title": "Review and ship",
+    "sub": "small and often",
+    "points": [
+     "Every change is a pull request with a preview",
+     "Checks must pass, then I review the diff and the behaviour",
+     "Numbered releases with notes, toward 1.0"
+    ],
+    "example": "Both products ship this way: BenchTrail to pilot shops, Farside to TestFlight testers."
+   }
+  ]
+ },
+ "homeAbout": {
+  "title": "About me",
+  "text": "Eight years running retail and service teams, most recently a ski and bike service department for Vail Resorts. I'm looking for work where operations, product and technology meet.",
+  "linkLabel": "Read more about me",
+  "links": [
+   {
+    "label": "BenchTrail",
+    "detail": "benchtrail.com",
+    "href": "https://www.benchtrail.com"
+   },
+   {
+    "label": "Farside",
+    "detail": "farsideapp.com",
+    "href": "https://farsideapp.com"
+   },
+   {
+    "label": "GitHub",
+    "detail": "github.com/Cilmoy",
+    "href": "https://github.com/Cilmoy"
+   }
+  ]
+ },
+ "about": {
+  "pageTitle": "About Steven Carsch",
+  "metaDescription": "Steven Carsch: service operations leader and product builder in Denver, Colorado.",
+  "name": "Steven Carsch",
+  "role": "Service operations leader and product builder",
+  "location": "Denver, Colorado",
+  "bio": [
+   "I've spent eight years running retail and service teams, most recently a ski and bike service department for Vail Resorts' Epic Mountain Gear, where I led 10 technicians, up to 50 people in peak season, and the department's P&L. Before that I spent about five years as a bike mechanic, ran facilities and the sales floor at Sports Basement in San Francisco, and worked my way from busser to kitchen manager in restaurants.",
+   "That time at the counter and the bench is why I build software. BenchTrail is the service system I wanted as a manager, and Farside is the tool I wanted for checking on long jobs from my iPad. I build both with Claude Code as my main tool: I write the plans, make the product and architecture calls, review every change before it ships, and own the testing. I've been at home in a terminal since I was 12, and I learn new tools from their documentation.",
+   "I'm preparing for CU Boulder's online MS in Computer Science, and I'm looking for work where operations, product and technology meet: implementation, solutions, operations and product roles."
+  ],
+  "highlightsTitle": "At a glance",
+  "highlights": [
+   {
+    "value": "8+ yrs",
+    "label": "running retail and service teams"
+   },
+   {
+    "value": "50",
+    "label": "people led in peak season"
+   },
+   {
+    "value": "$500–750K",
+    "label": "department P&L owned"
+   },
+   {
+    "value": "~2,000",
+    "label": "labor hours saved a year, three years running"
+   }
+  ],
+  "projectsTitle": "Projects",
+  "projects": [
+   {
+    "name": "BenchTrail",
+    "dates": "2026 – Present",
+    "text": "Service software for bike and ski shops. Founder and developer.",
+    "href": "index.html#benchtrail"
+   },
+   {
+    "name": "Farside",
+    "dates": "2026 – Present",
+    "text": "See and control your Mac from an iPad; in TestFlight beta. Founder and developer.",
+    "href": "index.html#farside"
+   }
+  ],
+  "skillsTitle": "Skills and tools",
+  "skills": [
+   {
+    "label": "Operations",
+    "items": [
+     "Labor scheduling and planning",
+     "P&L and budgets",
+     "Vendor and inventory management",
+     "Purchasing",
+     "Staff training",
+     "Root-cause analysis"
+    ]
+   },
+   {
+    "label": "Retail and POS",
+    "items": [
+     "Lightspeed",
+     "Shopify",
+     "Ascend",
+     "SAP",
+     "Aptos",
+     "Jesta"
+    ]
+   },
+   {
+    "label": "Business tools",
+    "items": [
+     "Microsoft 365",
+     "Excel",
+     "Smartsheet",
+     "Planful",
+     "Coupa",
+     "ServiceNow",
+     "Workday",
+     "Legion"
+    ]
+   },
+   {
+    "label": "Technology",
+    "items": [
+     "AI-assisted development with Claude Code",
+     "Git and GitHub",
+     "SQL",
+     "macOS, Windows, Linux",
+     "Terminal"
+    ]
+   }
+  ],
+  "educationTitle": "Education and more",
+  "education": [
+   "B.A. in Advertising Strategy, University of South Carolina, 2018",
+   "Preparing for CU Boulder's online MS in Computer Science",
+   "Eagle Scout",
+   "English and conversational Spanish"
+  ],
+  "experienceLink": {
+   "label": "See my full experience",
+   "href": "experience.html"
+  }
+ },
+ "experiencePage": {
+  "pageTitle": "Experience · Steven Carsch",
+  "metaDescription": "Steven Carsch's professional experience since college: service operations, retail management, research and software.",
+  "title": "Professional experience",
+  "intro": "Everything since I graduated from the University of South Carolina in 2018, newest first.",
+  "roles": [
+   {
+    "role": "Founder and developer",
+    "org": "BenchTrail and Farside",
+    "place": "Denver, CO",
+    "dates": "2026 – Present",
+    "tag": "Software",
+    "points": [
+     "BenchTrail: service software for bike and ski shops, in a shop pilot on the way to v1.0",
+     "Farside: see and control a Mac from an iPad, in beta",
+     "I write the plans, make the architecture calls, review every change and test every release"
+    ],
+    "link": {
+     "label": "See how they're built",
+     "href": "index.html#benchtrail"
+    }
+   },
+   {
+    "role": "Sales Associate",
+    "org": "Wheat Ridge Cyclery",
+    "place": "Wheat Ridge, CO",
+    "dates": "May 2026 – Present",
+    "points": [
+     "Help riders, from first-time buyers to enthusiasts, find the right bike and gear",
+     "Train newer staff and lead the store's staff in sales"
+    ],
+    "tag": "Retail"
+   },
+   {
+    "role": "Manager, Ski and Bike Service Operations",
+    "org": "Vail Resorts / Epic Mountain Gear",
+    "place": "Denver, CO",
+    "dates": "Nov 2020 – Apr 2026",
+    "points": [
+     "Ran a team of 10 technicians, plus up to 50 staff in peak season, and a $500–750K P&L",
+     "Handled 6,000–12,000 service orders a year, setting cost and turnaround expectations with each customer",
+     "Owned scheduling for 50+ seasonal and year-round staff, balancing coverage, labor budget and compliance",
+     "Matched shifts to demand, saving about 2,000 labor hours a year for three years running",
+     "Cut controllable costs by $60–90K a year through labor planning and vendor changes",
+     "Used time-tracking data to spot recurring clock-in and missed-lunch issues, then coached the people behind them",
+     "Handled purchasing, vendor accounts, warranties and special orders; cross-trained on POS, rentals and receiving",
+     "Main contact for IT: submitted tickets and escalations and ran on-site testing for the remote team",
+     "Trained all staff on company procedures, product features, POS workflows, internal software and tools",
+     "Worked at three Denver-area stores (Boulder, Aurora, Littleton) before being picked to run Littleton"
+    ],
+    "tag": "Operations"
+   },
+   {
+    "role": "Facilities and Floor Manager",
+    "org": "Sports Basement",
+    "place": "San Francisco, CA",
+    "dates": "Oct 2018 – Mar 2020",
+    "points": [
+     "Led 10–15 seasonal and full-time staff on a busy sales floor",
+     "Helped grow the rental fleet from 20,000 to 50,000+ pieces with new storage and laundry workflows",
+     "Coordinated facility maintenance with the City and County of San Francisco and outside contractors"
+    ],
+    "tag": "Operations"
+   },
+   {
+    "role": "Independent Researcher, Microsoft Speech Study",
+    "org": "iSoftStone / Microsoft (contract)",
+    "place": "San Francisco, CA",
+    "dates": "Oct 2018 – Mar 2019",
+    "points": [
+     "Ran a $25K study, on time and 25% under budget",
+     "Recruited 100 participants from more than 400 applicants"
+    ],
+    "tag": "Research"
+   }
+  ],
+  "earlierTitle": "Also along the way",
+  "earlier": [
+   "About eight years in restaurants, from busser to kitchen manager",
+   "About five years as a bike mechanic"
+  ],
+  "educationTitle": "Education",
+  "education": [
+   "B.A. in Advertising Strategy, University of South Carolina, 2018",
+   "Preparing for CU Boulder's online MS in Computer Science"
+  ]
+ }
+}
