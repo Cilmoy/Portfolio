@@ -34,9 +34,9 @@
  "home": {
   "pageTitle": "Steven Carsch Portfolio",
   "metaDescription": "Steven Carsch designs, builds and ships BenchTrail and Farside: the architecture, stack and methods behind each product.",
-  "headline": "I design and ship software for problems I've worked in.",
-  "intro": "Years at the counter and the bench of bike and ski shops led to BenchTrail. Checking on long jobs away from my desk led to Farside. I take each one from the problem to a shipped release: the plan, the architecture, the code review, the testing and the launch.",
-  "note": "Both products are live. Their code stays private, so this page shows how they're built instead.",
+  "headline": "I design and ship software for work I've actually done.",
+  "intro": "Years of managing bike and ski shops led to BenchTrail, my attempt to improve upon the various service ticketing software I've used in the past and replace the paper systems many shops are still using. I got tired of waiting to be back at my desk to check on long automated jobs, so I built Farside, a iPad to Mac VNC solution (Currently working to add notifications when tasks are complete/waiting for input!). For each, I began by identifying the problem and creating a structured approach to a shipped release: the plan, the architecture, the code review, the testing and the launch.",
+  "note": "Both products are live, albeit in the early stages. I'm keeping the code private for now, so this page shows how they're built instead.",
   "buttons": [
    {
     "label": "About me",
@@ -58,7 +58,7 @@
     "href": "#farside",
     "label": "Mac + iPad · peer-to-peer",
     "title": "Farside",
-    "sub": "Swift, WebRTC and Cloudflare Workers. In beta."
+    "sub": "Swift, WebRTC and Cloudflare Workers. In Testflight publicbeta."
    }
   ]
  },
@@ -208,7 +208,7 @@
    },
    {
     "name": "Scope discipline",
-    "detail": "Clear lines on what the product isn't",
+    "detail": "Clear lines on what's out of scope",
     "group": "product",
     "benchtrail": "bt-scope"
    },
@@ -238,7 +238,7 @@
    "key": "bt",
    "name": "BenchTrail",
    "headlineRest": ", service software for bike and ski shops",
-   "tagline": "One record per bike, ski or board with its whole repair history, a schedule built from real bench hours, and line-by-line tracking from intake to pickup.",
+   "tagline": "Customer -> Equipment -> Ticket workflow, a schedule built from actual bench hours, and line-by-line tracking from dropoff to pickup.",
    "links": [
     {
      "label": "Visit benchtrail.com",
@@ -253,8 +253,8 @@
    ],
    "problemTitle": "The problem",
    "problem": [
-    "Most independent shops track repairs on paper tags, a whiteboard and a point-of-sale system that was never built for service. Nobody can see what was done to a bike last season, the schedule is a guess, and \"is it ready?\" means a walk to the back.",
-    "I worked that counter and that bench, so the product starts from how a service department actually runs."
+    "Many independent shops track repairs on paper tags, a whiteboard and a point-of-sale system that was never built for service. Nobody can see what was done to gear last season, the schedule can be hard to track, and \"is it ready?\" means a walk to the back.",
+    "I worked that counter and that bench with paper tickets and esoteric software, so the product starts from how a service department actually runs."
    ],
    "roleTitle": "My role",
    "role": "Product owner, designer and lead engineer: scope, UX decisions, architecture, reviewing and approving every pull request, testing, releases, the pilot and the marketing site.",
@@ -270,11 +270,11 @@
     },
     {
      "title": "Bench to pickup",
-     "text": "Work ticked off line by line, photos, notes, and a log of who did what."
+     "text": "Work ticked off line by line, optional photos/notes, and a log of who did what."
     },
     {
      "title": "Sign-off where it matters",
-     "text": "Certification checks and PIN sign-off for safety work like bindings."
+     "text": "Certification checks and PIN sign-off for safety work like bindings as well as to mark ticket ready and verify picked up."
     },
     {
      "title": "Built for the shop floor",
@@ -282,7 +282,7 @@
     },
     {
      "title": "Multi-location, two languages",
-     "text": "Each location keeps its own board, hours and prices; English and Spanish."
+     "text": "Each location keeps its own board, hours and prices; app available in English and Spanish."
     }
    ],
    "architecture": {
@@ -344,7 +344,7 @@
       "kicker": "Delivery",
       "heading": "Every change goes through a pull request",
       "text": "Each pull request gets a live preview and runs linting, type checks, unit, database and browser tests, and a secret scan. Merging to main deploys.",
-      "decision": "Nothing deploys or changes a live database without me. Those steps stay manual."
+      "decision": "No deployments or changes to live databases without human review and approval."
      }
     ],
     "edges": [
@@ -387,7 +387,7 @@
    "tests": [
     {
      "title": "Logic",
-     "text": "Helpers, validation, colour contrast"
+     "text": "Helpers, validation, color contrast"
     },
     {
      "title": "Database",
@@ -402,8 +402,8 @@
      "text": "Whole workflows at phone and desktop sizes"
     }
    ],
-   "scopeTitle": "What it deliberately isn't",
-   "scope": "Not a point of sale, payments, inventory or rental system. Shops keep their POS, and BenchTrail does service well. Saying no kept a solo project shippable.",
+   "scopeTitle": "What is out of scope:",
+   "scope": "BenchTrail is not a point of sale, payments, inventory or rental management system. Shops keep their POS, and BenchTrail does service well. Saying no to all of these kept a solo project shippable. If shops start asking for more, I can begin to work on those features in a separate, integrated, product.",
    "status": "Shipping in small numbered releases toward 1.0 for pilot shops.",
    "label": "Service software for bike and ski shops"
   },
@@ -435,7 +435,7 @@
     },
     {
      "title": "A terminal too",
-     "text": "SSH over the same paired connection, even while the Mac is locked."
+     "text": "SSH over the same paired connection, even when the Mac is locked."
     },
     {
      "title": "Survives the move",
@@ -443,11 +443,11 @@
     },
     {
      "title": "Approved devices only",
-     "text": "You approve each iPad at the Mac. No accounts."
+     "text": "You approve each iPad at the Mac."
     },
     {
      "title": "Free beta",
-     "text": "Through TestFlight, macOS 26 and iPadOS 26."
+     "text": "Through TestFlight, requires macOS 26 and iPadOS 26."
     }
    ],
    "architecture": {
@@ -582,12 +582,12 @@
     }
    ],
    "scopeTitle": "Hard parts, kept small",
-   "scope": "Real-time video, networking and cryptography, done one step of a written plan at a time. Platform code for capture and encoding; a shared Swift package for the logic that needs to be right.",
+   "scope": "Platform code for capture and encoding; a shared Swift package for the logic that needs to be right. Knowing what I don't know (such as real-time video, networking and cryptography) and outsourcing those parts to trusted vendors like Apple and Cloudflare.",
    "status": "Shipping numbered beta releases toward 1.0.",
    "label": "Mac remote desktop + SSH for iPad",
    "gate": {
     "title": "Connect to Farside?",
-    "body": "Farside only connects devices you approve, so this section opens the same way. One tap, and nothing is shared.",
+    "body": "Farside only connects devices you approve, so this section opens the same way. One tap, and you're there.",
     "deviceLabel": "This device",
     "deviceValue": "Your browser",
     "accept": "Connect",
@@ -599,7 +599,7 @@
  ],
  "how": {
   "title": "How I build",
-  "intro": "The same loop runs both projects. AI coding tools give me speed; the plan, the rules and the review are mine, and they're what make the work something I can stand behind.",
+  "intro": "The same loop runs both projects. AI coding tools give me developmental velocity; the plan, the rules and the review are mine, and they're what make the work something I can stand behind.",
   "steps": [
    {
     "title": "Plan",
@@ -636,7 +636,7 @@
     "sub": "small and often",
     "points": [
      "Every change is a pull request with a preview",
-     "Checks must pass, then I review the diff and the behaviour",
+     "Checks must pass, then I review the diff and the behavior",
      "Numbered releases with notes, toward 1.0"
     ],
     "example": "Both products ship this way: BenchTrail to pilot shops, Farside to TestFlight testers."
@@ -672,9 +672,9 @@
   "role": "Service operations leader and product builder",
   "location": "Denver, Colorado",
   "bio": [
-   "I've spent eight years running retail and service teams, most recently a ski and bike service department for Vail Resorts' Epic Mountain Gear, where I led 10 technicians, up to 50 people in peak season, and the department's P&L. Before that I spent about five years as a bike mechanic, ran facilities and the sales floor at Sports Basement in San Francisco, and worked my way from busser to kitchen manager in restaurants.",
-   "That time at the counter and the bench is why I build software. BenchTrail is the service system I wanted as a manager, and Farside is the tool I wanted for checking on long jobs from my iPad. I build both with Claude Code as my main tool: I write the plans, make the product and architecture calls, review every change before it ships, and own the testing. I've been at home in a terminal since I was 12, and I learn new tools from their documentation.",
-   "I'm preparing for CU Boulder's online MS in Computer Science, and I'm looking for work where operations, product and technology meet: implementation, solutions, operations and product roles."
+   "I've spent eight years running retail and service teams, most recently a ski and bike service department for Vail Resorts' Epic Mountain Gear, where I led 10 technicians, up to 50 people in peak season, and the department's P&L while wearing a variety of other hats: store level IT support, procurement and workforce management, and partnering with corporate to resolve various issues and discrepancies. Before that I spent about five years as a bike mechanic and ski technician, ran facilities and the sales floor at Sports Basement in San Francisco, and worked my way from busser to kitchen manager in restaurants.",
+   "That time at the counter and the bench is why I build software. BenchTrail is the service system I wanted as a manager, and Farside is the tool I wanted for checking on long jobs from my iPad. I build both with Claude Code as my main tool: I write the plans, make the product and architecture calls, review every change before it ships, and own the testing. I've been at home in a terminal since I was 12, and I learn new tools quickly.",
+   "I am a graduate of the University of South Carolina with a degree in Advertising Strategy and am currently preparing for CU Boulder's MS in Computer Science. I'm looking for work where operations, product and technology meet: implementation, solutions, operations and product roles."
   ],
   "highlightsTitle": "At a glance",
   "highlights": [
@@ -688,7 +688,7 @@
    },
    {
     "value": "$500–750K",
-    "label": "department P&L owned"
+    "label": "department P&L owned while managing within a 6-10MM/yr line of business"
    },
    {
     "value": "~2,000",
@@ -720,7 +720,8 @@
      "Vendor and inventory management",
      "Purchasing",
      "Staff training",
-     "Root-cause analysis"
+     "Root-cause analysis",
+     "Coaching and mentoring"
     ]
    },
    {
@@ -761,7 +762,7 @@
   "educationTitle": "Education and more",
   "education": [
    "B.A. in Advertising Strategy, University of South Carolina, 2018",
-   "Preparing for CU Boulder's online MS in Computer Science",
+   "Preparing for CU Boulder's MS in Computer Science",
    "Eagle Scout",
    "English and conversational Spanish"
   ],
@@ -774,7 +775,7 @@
   "pageTitle": "Experience · Steven Carsch",
   "metaDescription": "Steven Carsch's professional experience since college: service operations, retail management, research and software.",
   "title": "Professional experience",
-  "intro": "Everything since I graduated from the University of South Carolina in 2018, newest first.",
+  "intro": "Everything since I graduated from the University of South Carolina, beginning with the most recent.",
   "roles": [
    {
     "role": "Founder and developer",
@@ -784,7 +785,7 @@
     "tag": "Software",
     "points": [
      "BenchTrail: service software for bike and ski shops, in a shop pilot on the way to v1.0",
-     "Farside: see and control a Mac from an iPad, in beta",
+     "Farside: see and control a Mac from an iPad, in TestFlight public beta",
      "I write the plans, make the architecture calls, review every change and test every release"
     ],
     "link": {
@@ -849,12 +850,12 @@
   "earlierTitle": "Also along the way",
   "earlier": [
    "About eight years in restaurants, from busser to kitchen manager",
-   "About five years as a bike mechanic"
+   "About five years as a bike mechanic and ski technician,"
   ],
   "educationTitle": "Education",
   "education": [
    "B.A. in Advertising Strategy, University of South Carolina, 2018",
-   "Preparing for CU Boulder's online MS in Computer Science"
+   "Preparing for CU Boulder's MS in Computer Science"
   ]
  }
 }

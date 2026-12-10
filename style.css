@@ -1,7 +1,7 @@
 /* VOICE a calm personal portfolio that changes clothes for each product it shows
    IDEA walking from a quiet studio into two shops: the page takes on BenchTrail's workshop look, then Farside's terminal look, as you scroll
    PICTURE two "doors" at the top previewing each product's style; clickable architecture drawings in each section; a connection prompt that opens Farside
-   COLOUR home: paper white and ink; BenchTrail: shop stone, black, peach tape, coral; Farside: near-black, hairlines, brass gold
+   color home: paper white and ink; BenchTrail: shop stone, black, peach tape, coral; Farside: near-black, hairlines, brass gold
    TYPE Schibsted Grotesk for the portfolio; IBM Plex Sans Condensed + Plex Mono for BenchTrail; Plex Mono + Plex Sans for Farside
    LAYOUT laptop: title left, doors right; products as full-width bands; skills table near the end. Phone: everything stacks. All words live in content.json. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141414);--panel:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#141210,#efece7);--mute:light-dark(#5d5852,#a7a19a);--rule:light-dark(#dedad4,#343230);--acc:light-dark(#141210,#efece7);--onacc:light-dark(#fff,#141414);--sel:light-dark(#141210,#efece7);--onsel:light-dark(#fff,#141414)}
