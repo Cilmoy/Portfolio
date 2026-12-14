@@ -1,14 +1,15 @@
 /* VOICE a calm personal portfolio that changes clothes for each product it shows
-   IDEA walking from a quiet studio into two shops: the page takes on BenchTrail's workshop look, then Farside's terminal look, as you scroll
-   PICTURE two "doors" at the top previewing each product's style; clickable architecture drawings in each section; a connection prompt that opens Farside
-   color home: paper white and ink; BenchTrail: shop stone, black, peach tape, coral; Farside: near-black, hairlines, brass gold
-   TYPE Schibsted Grotesk for the portfolio; IBM Plex Sans Condensed + Plex Mono for BenchTrail; Plex Mono + Plex Sans for Farside
+   IDEA walking from a quiet studio into two shops: the page takes on BenchTrail's workshop look, then Farside's own look (farsideapp.com), as you scroll
+   PICTURE two "doors" at the top previewing each product's style; clickable architecture drawings in each section; real iPad screenshots and a connection prompt that opens Farside
+   color home: paper white and ink; BenchTrail: shop stone, black, peach tape, coral; Farside: warm paper (light) or charcoal (dark), the app icon's black and brass
+   TYPE Schibsted Grotesk for the portfolio; IBM Plex Sans Condensed + Plex Mono for BenchTrail; the Apple system font for Farside (mono only for code)
    LAYOUT laptop: title left, doors right; products as full-width bands; skills table near the end. Phone: everything stacks. All words live in content.json. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141414);--panel:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#141210,#efece7);--mute:light-dark(#5d5852,#a7a19a);--rule:light-dark(#dedad4,#343230);--acc:light-dark(#141210,#efece7);--onacc:light-dark(#fff,#141414);--sel:light-dark(#141210,#efece7);--onsel:light-dark(#fff,#141414)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 html[data-zone=bt]{--bg:light-dark(#eeeae3,#17140f);--panel:light-dark(#f9f7f3,#221e18);--ink:light-dark(#111111,#f2eee8);--mute:light-dark(#55504a,#b3aa9e);--rule:light-dark(#d4cec4,#3b352d);--acc:light-dark(#111111,#f2eee8);--onacc:light-dark(#fff,#111);--sel:#f4c08e;--onsel:#111}
-html[data-zone=fs]{color-scheme:dark;--bg:#0e0f10;--panel:#16181a;--ink:#ecebe7;--mute:#9b9a95;--rule:#2b2e31;--acc:#c9a96a;--onacc:#111;--sel:#c9a96a;--onsel:#111}
+html[data-zone=fs],.prod.fs{--bg:light-dark(#fbfaf7,#1c1d1b);--bg2:light-dark(#f2f0ea,#252623);--panel:light-dark(#ffffff,#2a2b28);--ink:light-dark(#161715,#f1f0ea);--mute:light-dark(#696962,#9c9b92);--rule:light-dark(#dcd9d0,#3a3b36);--acc:light-dark(#121413,#eaece9);--onacc:light-dark(#eaece9,#121413);--sel:light-dark(#121413,#eaece9);--onsel:light-dark(#eaece9,#121413);--brass:#c8ae6f;--brass-ink:light-dark(#7a5f20,#dcc58c);--frame:light-dark(#1d1d1f,#0c0c0d)}
+:root{--fs-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;--fs-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--fs-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;transition:background-color .6s ease,color .6s ease}
@@ -26,7 +27,8 @@ nav a{text-decoration:none;font-weight:500;color:var(--mute)}
 nav a:hover,nav a:focus-visible,nav a[aria-current]{color:var(--ink)}
 html[data-zone=bt] nav{background:#111;border-color:#111}
 html[data-zone=bt] nav a{color:#cfcac2}html[data-zone=bt] nav .brand,html[data-zone=bt] nav a:hover{color:#fff}
-html[data-zone=fs] nav .brand::after{content:"_";color:#c9a96a}
+html[data-zone=fs] nav{font-family:var(--fs-sans)}
+html[data-zone=fs] nav a[aria-current]{text-decoration:underline;text-decoration-color:#c8ae6f;text-decoration-thickness:2px}
 h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(36px,5vw,56px);font-weight:800}
 h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
@@ -49,10 +51,11 @@ p{margin:0 0 14px;max-width:68ch}
 .door.bt{background:#eeeae3;color:#111;border:1.5px solid #111;box-shadow:6px 6px 0 #f4c08e}
 .door.bt small{background:#f4c08e;transform:rotate(-1.5deg)}
 .door.bt b{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-weight:700}
-.door.fs{background:#0e0f10;color:#ecebe7;border:1px solid #2b2e31}
-.door.fs small{color:#c9a96a;padding:0}
-.door.fs b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:-.02em}
-.door.fs span{color:#9b9a95}
+.door.fs{background:#fbfaf7;color:#161715;border:1px solid #dcd9d0;border-top:2px solid #161715;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;padding-right:96px}
+.door.fs small{color:#696962;padding:0;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.door.fs b{font-weight:750;letter-spacing:-.025em}
+.door.fs span{color:#696962}
+.door .dicon{position:absolute;top:14px;right:14px;width:76px;height:76px;max-width:none}
 .door:hover{transform:translateY(-2px)}
 
 /* product sections, shared bones */
@@ -74,7 +77,7 @@ p{margin:0 0 14px;max-width:68ch}
 .board svg line.dash{stroke-dasharray:5 5}
 .elabel{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;padding:5px 8px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
 .bt .elabel{background:#111;color:#f4c08e;border-color:#111}
-.fs .elabel{background:#1c1e21;color:#c9a96a;border-color:#3a3d41}
+.fs .elabel{font-family:var(--fs-sans);font-weight:600;letter-spacing:0;background:var(--panel);color:var(--brass-ink);border-color:var(--rule)}
 .node{position:relative;z-index:1;font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1.5px solid var(--ink);padding:10px 12px;cursor:pointer;min-height:64px}
 .node b{display:block;font-size:15px;line-height:1.2}
 .node small{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
@@ -108,37 +111,48 @@ ul.rows li:first-child{border-top:0;padding-top:0}
 html[data-zone=bt] .bt{--boardbg:light-dark(#e4dfd6,#2a251e)}
 .bt .problem p:first-of-type{font-size:18px}
 
-/* Farside: terminal look */
-.fs{--boardbg:#121416;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.fs h2,.fs h3,.fs .node b,.fs .feat b,.fs .btn{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.02em}
-.fs h2{font-weight:600}
-.fs h3{font-weight:600;font-size:18px}
-.fs .label,.fs .detail .k,.fs ul.rows b{font:600 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#c9a96a}
-.fs .btn{border-radius:6px;border-color:var(--rule);font-size:15px}
-.fs .btn.solid{background:#c9a96a;border-color:#c9a96a;color:#111}
-.fs .card,.fs .feat{border-radius:8px}
-.fs .board{background:var(--boardbg);border-radius:14px}
-.fs .node{border-radius:8px;border:1px solid var(--rule)}
-.fs .node[aria-pressed=true]{border-color:#c9a96a}
-.fs .pills span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;border-radius:6px}
-.fs .feat b::before{content:"✓ ";color:#7cc48f}
+/* Farside: farsideapp.com's look. Light paper by default, charcoal when the system is dark,
+   the system font, and the app icon's black and brass (Farside DECISIONS #88). */
+.fs{--boardbg:var(--bg2);font-family:var(--fs-sans)}
+.fs h2,.fs h3,.fs .node b,.fs .feat b,.fs .btn{font-family:var(--fs-display);letter-spacing:-.015em}
+.fs h2{font-weight:750;letter-spacing:-.025em}
+.fs h3{font-weight:650;font-size:19px}
+.fs .apphead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.fs .apphead img{width:72px;height:72px;margin:-6px;flex:none}
+.fs .apphead .label{margin:0}
+.fs .label{font:500 15px/1.3 var(--fs-sans);color:var(--mute)}
+.fs .detail .k,.fs ul.rows b{font:600 13px/1.4 var(--fs-sans);color:var(--brass-ink)}
+.fs .btn{border-radius:9px;border-color:var(--ink);font-size:16px;font-weight:600}
+.fs .btn.solid{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.fs .card,.fs .feat{border-radius:12px}
+.fs .feat b::before{content:"";display:block;width:22px;height:3px;border-radius:2px;background:var(--brass);margin-bottom:10px}
+.fs .board{background:var(--boardbg);border-radius:14px;border-color:transparent}
+.fs .node{border-radius:10px;border:1px solid var(--rule)}
+.fs .node[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--brass)}
+.fs .pills span{font-size:14px;border-radius:6px;background:var(--bg2);border-color:transparent}
+.fs code,.fs .fp{font-family:var(--fs-mono)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:0 0 clamp(28px,4vw,48px)}
+.shots figure{margin:0}
+.ipad{background:var(--frame,#1d1d1f);border-radius:clamp(18px,2.4vw,28px);padding:clamp(8px,1.1vw,14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.12)}
+.ipad img{display:block;width:100%;height:auto;border-radius:clamp(8px,1.1vw,12px)}
+.shots figcaption{font-size:15px;color:var(--mute);margin-top:12px}
 .fs-inner{transition:opacity .7s ease}
 .fs.locked .fs-inner{opacity:.3;pointer-events:none;user-select:none}
 .gate{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;padding:clamp(90px,14vw,180px) 16px 16px}
 .fs:not(.locked) .gate{display:none}
-.dlg{position:sticky;top:110px;width:min(440px,100%);background:#1c1e21;color:#ecebe7;border:1px solid #3a3d41;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:22px 22px 18px;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.dlg .who{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.dlg .ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(201,169,106,.14);display:grid;place-items:center;color:#c9a96a}
-.dlg h3{font:600 17px/1.3 "IBM Plex Mono",monospace;letter-spacing:-.01em}
-.dlg p{font-size:15px;color:#b9b8b3;margin:0 0 10px}
-.dlg .fp{font:500 14px "IBM Plex Mono",monospace;color:#ecebe7;background:#0e0f10;border:1px solid #2b2e31;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;margin:12px 0 16px}
-.dlg .fp span{color:#9b9a95}
+.dlg{position:sticky;top:110px;width:min(440px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:16px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);padding:22px 22px 18px;font-family:var(--fs-sans)}
+.dlg .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.dlg .ic{flex:none;width:52px;height:52px;margin:-4px;display:grid;place-items:center;color:var(--brass-ink)}
+.dlg h3{font:650 19px/1.3 var(--fs-display);letter-spacing:-.01em}
+.dlg p{font-size:15px;color:var(--mute);margin:0 0 10px}
+.dlg .fp{font:500 14px var(--fs-mono);color:var(--ink);background:var(--bg2);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;margin:12px 0 16px}
+.dlg .fp span{color:var(--mute);font-family:var(--fs-sans)}
 .dlg .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.dlg .btn{border-radius:8px;color:#ecebe7;border-color:#3a3d41;font-family:"IBM Plex Mono",monospace;font-size:15px}
-.dlg .btn.solid{background:#c9a96a;border-color:#c9a96a;color:#111}
-.dlg .status{font:500 14px "IBM Plex Mono",monospace;color:#c9a96a;min-height:1.4em;margin:6px 0 0}
-.dlg .bar{height:3px;background:#2b2e31;border-radius:3px;overflow:hidden;margin-top:8px}
-.dlg .bar i{display:block;height:100%;width:0;background:#c9a96a;transition:width .9s ease}
+.dlg .btn{border-radius:9px;color:var(--ink);border-color:var(--rule);font-family:var(--fs-sans);font-size:15px;font-weight:600}
+.dlg .btn.solid{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.dlg .status{font:500 14px var(--fs-sans);color:var(--brass-ink);min-height:1.4em;margin:6px 0 0}
+.dlg .bar{height:3px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.dlg .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .9s ease}
 
 /* how + skills + about */
 .how .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 18px}
@@ -160,7 +174,7 @@ html[data-zone=bt] .bt{--boardbg:light-dark(#e4dfd6,#2a251e)}
 .mx tr.off{display:none}
 .tick{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:14px}
 .tick.bt{background:#f4c08e;color:#111;border:1.5px solid #111;border-radius:6px}
-.tick.fs{background:#0e0f10;color:#c9a96a;border:1px solid #2b2e31;border-radius:6px;font-family:"IBM Plex Mono",monospace}
+.tick.fs{background:#121413;color:#c8ae6f;border:1px solid #121413;border-radius:7px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
 .legend{font-size:13px;color:var(--mute);margin:10px 0 0}
 .scroll{overflow-x:auto}
 .about2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
@@ -201,4 +215,4 @@ footer{font-size:14px;color:var(--mute)}
 ul.plain{margin:0;padding-left:18px}
 
 @media(max-width:900px){.hero,.arch,.about2,.stepbody,.ab-hero,.grid2{grid-template-columns:minmax(0,1fr)}.stack3,.cols3{grid-template-columns:minmax(0,1fr)}.how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}.mx th.c,.mx td.c{width:3.6em}.mx{font-size:14px}nav .wrap{gap:4px 14px}nav a{font-size:14px}.board{min-height:0}.tl>li{grid-template-columns:minmax(0,1fr)}.gate{padding-top:60px}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}.mx th.c,.mx td.c{width:3.6em}.mx{font-size:14px}nav .wrap{gap:4px 14px}nav a{font-size:14px}.board{min-height:0}.tl>li{grid-template-columns:minmax(0,1fr)}.gate{padding-top:60px}}

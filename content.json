@@ -56,6 +56,7 @@
    {
     "key": "fs",
     "href": "#farside",
+    "icon": "img/farside/icon.png",
     "label": "Mac + iPad · peer-to-peer",
     "title": "Farside",
     "sub": "Swift, WebRTC and Cloudflare Workers. In Testflight publicbeta."
@@ -585,6 +586,23 @@
    "scope": "Platform code for capture and encoding; a shared Swift package for the logic that needs to be right. Knowing what I don't know (such as real-time video, networking and cryptography) and outsourcing those parts to trusted vendors like Apple and Cloudflare.",
    "status": "Shipping numbered beta releases toward 1.0.",
    "label": "Mac remote desktop + SSH for iPad",
+   "icon": {
+    "src": "img/farside/icon.png",
+    "alt": "Farside app icon"
+   },
+   "shotsTitle": "The iPad app",
+   "shots": [
+    {
+     "src": "img/farside/screen.jpg",
+     "alt": "Farside on an iPad showing a Mac's full desktop, with a coding agent's terminal window open in the middle",
+     "caption": "The Mac's whole screen, sharp enough to read code and logs."
+    },
+    {
+     "src": "img/farside/terminal.jpg",
+     "alt": "Farside's SSH terminal on an iPad: a split tmux session with a README in vim and a system monitor, over a row of terminal keys",
+     "caption": "A native SSH terminal over the same paired connection."
+    }
+   ],
    "gate": {
     "title": "Connect to Farside?",
     "body": "Farside only connects devices you approve, so this section opens the same way. One tap, and you're there.",
