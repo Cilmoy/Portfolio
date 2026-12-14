@@ -35,7 +35,7 @@
   "pageTitle": "Steven Carsch Portfolio",
   "metaDescription": "Steven Carsch designs, builds and ships BenchTrail and Farside: the architecture, stack and methods behind each product.",
   "headline": "I design and ship software for work I've actually done.",
-  "intro": "Years of managing bike and ski shops led to BenchTrail, my attempt to improve upon the various service ticketing software I've used in the past and replace the paper systems many shops are still using. I got tired of waiting to be back at my desk to check on long automated jobs, so I built Farside, a iPad to Mac VNC solution (Currently working to add notifications when tasks are complete/waiting for input!). For each, I began by identifying the problem and creating a structured approach to a shipped release: the plan, the architecture, the code review, the testing and the launch.",
+  "intro": "Years of managing bike and ski shops led to BenchTrail, my attempt to improve upon the various service ticketing software I've used in the past and replace the paper systems many shops are still using. I got tired of waiting to be back at my desk to check on long automated jobs, so I built Farside, a iPad to Mac VNC solution. For each, I began by identifying the problem and creating a structured approach to a shipped release: the plan, the architecture, the code review, the testing and the launch. I'm continuously working to add features and functionality to both projects.",
   "note": "Both products are live, albeit in the early stages. I'm keeping the code private for now, so this page shows how they're built instead.",
   "buttons": [
    {
