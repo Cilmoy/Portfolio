@@ -16,8 +16,9 @@ const contactBtn = (C, cls = "btn solid") => `<a class="${cls}" href="${mailHref
 function prodHtml(p, locked) {
   const g = p.gate;
   const inner = `<div class="wrap">
-    <div class="ph"><div><span class="label">${esc(p.label)}</span><h2 id="${esc(p.key)}h">${esc(p.name)}<span class="mute">${esc(p.headlineRest)}</span></h2><p class="tag">${esc(p.tagline)}</p></div>
+    <div class="ph"><div>${p.icon ? `<div class="apphead"><img src="${safeHref(p.icon.src)}" alt="${esc(p.icon.alt)}" width="64" height="64"><span class="label">${esc(p.label)}</span></div>` : `<span class="label">${esc(p.label)}</span>`}<h2 id="${esc(p.key)}h">${esc(p.name)}<span class="mute">${esc(p.headlineRest)}</span></h2><p class="tag">${esc(p.tagline)}</p></div>
       <div class="cta">${p.links.map((b, i) => btn({ ...b, style: i === 0 ? "solid" : "" }, i)).join("")}</div></div>
+    ${p.shots && p.shots.length ? `<div class="shots" role="group" aria-label="${esc(p.shotsTitle || p.name)}">${list(p.shots, s => `<figure><div class="ipad"><img src="${safeHref(s.src)}" alt="${esc(s.alt)}" width="1600" height="1117" loading="lazy" decoding="async"></div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`)}</div>` : ""}
     <div class="grid2"><div class="card problem"><h3>${esc(p.problemTitle)}</h3>${list(p.problem, t => `<p>${esc(t)}</p>`)}
       <h3 style="margin-top:18px">${esc(p.roleTitle)}</h3><p style="margin:0">${esc(p.role)}</p></div>
       <div><h3 style="margin-bottom:12px">${esc(p.featuresTitle)}</h3><div class="feats">${list(p.features, f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.text)}</p></div>`)}</div></div></div>
@@ -27,7 +28,7 @@ function prodHtml(p, locked) {
       <div class="card" id="${esc(p.key)}-scope"><h3>${esc(p.scopeTitle)}</h3><p>${esc(p.scope)}</p><p class="mute" style="margin:0">${esc(p.status)}</p></div></div>
   </div>`;
   const gate = g ? `<div class="gate"><div class="dlg" role="dialog" aria-labelledby="${esc(p.key)}-gt" aria-describedby="${esc(p.key)}-gb">
-      <div class="who"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div><h3 id="${esc(p.key)}-gt">${esc(g.title)}</h3></div>
+      <div class="who">${p.icon ? `<img class="ic" src="${safeHref(p.icon.src)}" alt="" width="52" height="52">` : `<div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div>`}<h3 id="${esc(p.key)}-gt">${esc(g.title)}</h3></div>
       <p id="${esc(p.key)}-gb">${esc(g.body)}</p>
       <div class="fp"><span>${esc(g.deviceLabel)}</span>${esc(g.deviceValue)}</div>
       <div class="acts"><button class="btn" type="button" data-act="skip">${esc(g.skip)}</button><button class="btn solid" type="button" data-act="yes">${esc(g.accept)}</button></div>
@@ -85,7 +86,7 @@ function renderHome(C) {
   const hero = `<header class="band" data-z="home"><div class="wrap hero"><div>
     <h1>${esc(H.headline)}</h1><p class="lede">${esc(H.intro)}</p><p class="mute">${esc(H.note)}</p>
     <div class="cta">${contactBtn(C)}${list(H.buttons, b => btn(b, 1).replace("btn solid", "btn"))}</div></div>
-    <div class="doors"><p class="mute" style="margin:0">${esc(H.doorsLabel)}</p>${list(H.doors, d => `<a class="door ${d.key === "fs" ? "fs" : "bt"}" href="${safeHref(d.href)}"><small>${esc(d.label)}</small><b>${esc(d.title)}</b><span>${esc(d.sub)}</span></a>`)}</div></div></header>`;
+    <div class="doors"><p class="mute" style="margin:0">${esc(H.doorsLabel)}</p>${list(H.doors, d => `<a class="door ${d.key === "fs" ? "fs" : "bt"}" href="${safeHref(d.href)}">${d.icon ? `<img class="dicon" src="${safeHref(d.icon)}" alt="" width="56" height="56">` : ""}<small>${esc(d.label)}</small><b>${esc(d.title)}</b><span>${esc(d.sub)}</span></a>`)}</div></div></header>`;
   const tick = (target, p, name) => target ? `<a class="tick ${esc(p.key)}" href="#${esc(target)}" aria-label="${esc(p.name)}: ${esc(name)}">✓</a>` : "";
   const skills = `<section class="band sheet" id="skills" data-z="home" aria-labelledby="mxh"><div class="wrap"><header><h2 id="mxh">${esc(M.title)}</h2>
       <div class="chips" role="group" aria-label="Filter"><button class="chip" type="button" data-g="all" aria-pressed="true">${esc(M.allLabel)}</button>${list(M.groups, g => `<button class="chip" type="button" data-g="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`)}</div></header>
