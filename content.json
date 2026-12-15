@@ -585,6 +585,28 @@
    "scopeTitle": "Hard parts, kept small",
    "scope": "Platform code for capture and encoding; a shared Swift package for the logic that needs to be right. Knowing what I don't know (such as real-time video, networking and cryptography) and outsourcing those parts to trusted vendors like Apple and Cloudflare.",
    "status": "Shipping numbered beta releases toward 1.0.",
+   "releasesTitle": "Recent releases",
+   "releasesLink": {
+    "label": "All release notes",
+    "href": "https://farsideapp.com/releases/"
+   },
+   "releases": [
+    {
+     "version": "0.11",
+     "date": "13 Dec 2026",
+     "text": "Agent alerts: the iPad shows when Claude Code or Antigravity on the Mac is working, finished or waiting, with a push notification when you're away. Tap an agent to bring its terminal to the front."
+    },
+    {
+     "version": "0.10.4",
+     "date": "5 Dec 2026",
+     "text": "Fixes from a full code review: Cancel stops pairing and connecting, the Mac ends sessions cleanly on stop, sleep or quit, and typing and the terminal are more reliable."
+    },
+    {
+     "version": "0.10.3",
+     "date": "2 Dec 2026",
+     "text": "The first public beta on TestFlight."
+    }
+   ],
    "label": "Mac remote desktop + SSH for iPad",
    "icon": {
     "src": "img/farside/icon.png",

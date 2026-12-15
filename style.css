@@ -93,6 +93,13 @@ p{margin:0 0 14px;max-width:68ch}
 ul.rows{margin:0;padding:0;list-style:none}
 ul.rows li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
 ul.rows li:first-child{border-top:0;padding-top:0}
+.rel{margin-top:clamp(14px,2vw,24px)}
+.relhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:10px}
+.relhead h3{margin:0}
+.relhead a{color:var(--ink);font-size:15px;font-weight:600}
+.rel ul.rows li{grid-template-columns:9em minmax(0,1fr)}
+.rel ul.rows b span{display:block;font-weight:400;font-size:14px}
+@media (max-width:560px){.rel ul.rows li{grid-template-columns:minmax(0,1fr);gap:2px}.rel ul.rows b span{display:inline;margin-left:8px}}
 
 /* BenchTrail: workshop look */
 .bt{--boardbg:#e4dfd6;font-family:"IBM Plex Sans",system-ui,sans-serif}

@@ -26,6 +26,8 @@ function prodHtml(p, locked) {
     <div class="stack3"><div class="card" id="${esc(p.key)}-stack"><h3>${esc(p.stackTitle)}</h3><div class="pills">${list(p.stack, s => `<span>${esc(s)}</span>`)}</div></div>
       <div class="card" id="${esc(p.key)}-tests"><h3>${esc(p.testsTitle)}</h3><ul class="rows">${list(p.tests, t => `<li><b>${esc(t.title)}</b><span>${esc(t.text)}</span></li>`)}</ul></div>
       <div class="card" id="${esc(p.key)}-scope"><h3>${esc(p.scopeTitle)}</h3><p>${esc(p.scope)}</p><p class="mute" style="margin:0">${esc(p.status)}</p></div></div>
+    ${p.releases && p.releases.length ? `<div class="card rel" id="${esc(p.key)}-releases"><div class="relhead"><h3>${esc(p.releasesTitle)}</h3>${p.releasesLink ? `<a href="${safeHref(p.releasesLink.href)}">${esc(p.releasesLink.label)}</a>` : ""}</div>
+      <ul class="rows">${list(p.releases, r => `<li><b>${esc(r.version)}<span class="mute">${esc(r.date)}</span></b><span>${esc(r.text)}</span></li>`)}</ul></div>` : ""}
   </div>`;
   const gate = g ? `<div class="gate"><div class="dlg" role="dialog" aria-labelledby="${esc(p.key)}-gt" aria-describedby="${esc(p.key)}-gb">
       <div class="who">${p.icon ? `<img class="ic" src="${safeHref(p.icon.src)}" alt="" width="52" height="52">` : `<div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div>`}<h3 id="${esc(p.key)}-gt">${esc(g.title)}</h3></div>
