@@ -1,13 +1,14 @@
 /* VOICE a calm personal portfolio that changes clothes for each product it shows
-   IDEA walking from a quiet studio into two shops: the page takes on BenchTrail's workshop look, then Farside's own look (farsideapp.com), as you scroll
-   PICTURE two "doors" at the top previewing each product's style; clickable architecture drawings in each section; real iPad screenshots and a connection prompt that opens Farside
-   color home: paper white and ink; BenchTrail: shop stone, black, peach tape, coral; Farside: warm paper (light) or charcoal (dark), the app icon's black and brass
-   TYPE Schibsted Grotesk for the portfolio; IBM Plex Sans Condensed + Plex Mono for BenchTrail; the Apple system font for Farside (mono only for code)
+   IDEA walking from a quiet studio into two shops: the page takes on BenchTrail's own look (benchtrail.com), then Farside's (farsideapp.com), as you scroll
+   PICTURE two "doors" at the top previewing each product's style; clickable architecture drawings in each section; real screenshots of each product and a connection prompt that opens Farside
+   color home: paper white and ink; BenchTrail: white paper or near-black, ink and ruled lines, ink-filled tags like the app's ticket numbers; Farside: warm paper (light) or charcoal (dark), the app icon's black and brass
+   TYPE Schibsted Grotesk for the portfolio; Archivo (narrow, headings) + Public Sans for BenchTrail; the Apple system font for Farside (mono only for code)
    LAYOUT laptop: title left, doors right; products as full-width bands; skills table near the end. Phone: everything stacks. All words live in content.json. */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#141414);--panel:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#141210,#efece7);--mute:light-dark(#5d5852,#a7a19a);--rule:light-dark(#dedad4,#343230);--acc:light-dark(#141210,#efece7);--onacc:light-dark(#fff,#141414);--sel:light-dark(#141210,#efece7);--onsel:light-dark(#fff,#141414)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-html[data-zone=bt]{--bg:light-dark(#eeeae3,#17140f);--panel:light-dark(#f9f7f3,#221e18);--ink:light-dark(#111111,#f2eee8);--mute:light-dark(#55504a,#b3aa9e);--rule:light-dark(#d4cec4,#3b352d);--acc:light-dark(#111111,#f2eee8);--onacc:light-dark(#fff,#111);--sel:#f4c08e;--onsel:#111}
+html[data-zone=bt],.prod.bt{--bg:light-dark(#ffffff,#121417);--bg2:light-dark(#f2f3f1,#1b1e22);--panel:light-dark(#ffffff,#121417);--ink:light-dark(#16191c,#eceef0);--ink2:light-dark(#3d434a,#c9cdd2);--mute:light-dark(#5d646c,#9aa1a9);--rule:light-dark(#d5d8db,#33383e);--acc:light-dark(#16191c,#eceef0);--onacc:light-dark(#fff,#121417);--sel:light-dark(#16191c,#eceef0);--onsel:light-dark(#fff,#121417)}
+:root{--bt-head:"Archivo","Arial Narrow",system-ui,sans-serif;--bt-body:"Public Sans",system-ui,-apple-system,sans-serif}
 html[data-zone=fs],.prod.fs{--bg:light-dark(#fbfaf7,#1c1d1b);--bg2:light-dark(#f2f0ea,#252623);--panel:light-dark(#ffffff,#2a2b28);--ink:light-dark(#161715,#f1f0ea);--mute:light-dark(#696962,#9c9b92);--rule:light-dark(#dcd9d0,#3a3b36);--acc:light-dark(#121413,#eaece9);--onacc:light-dark(#eaece9,#121413);--sel:light-dark(#121413,#eaece9);--onsel:light-dark(#eaece9,#121413);--brass:#c8ae6f;--brass-ink:light-dark(#7a5f20,#dcc58c);--frame:light-dark(#1d1d1f,#0c0c0d)}
 :root{--fs-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;--fs-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--fs-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -25,8 +26,8 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12
 nav .brand{margin-right:auto;font-weight:800;text-decoration:none}
 nav a{text-decoration:none;font-weight:500;color:var(--mute)}
 nav a:hover,nav a:focus-visible,nav a[aria-current]{color:var(--ink)}
-html[data-zone=bt] nav{background:#111;border-color:#111}
-html[data-zone=bt] nav a{color:#cfcac2}html[data-zone=bt] nav .brand,html[data-zone=bt] nav a:hover{color:#fff}
+html[data-zone=bt] nav{font-family:var(--bt-body)}
+html[data-zone=bt] nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 html[data-zone=fs] nav{font-family:var(--fs-sans)}
 html[data-zone=fs] nav a[aria-current]{text-decoration:underline;text-decoration-color:#c8ae6f;text-decoration-thickness:2px}
 h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
@@ -48,9 +49,10 @@ p{margin:0 0 14px;max-width:68ch}
 .door small{display:inline-block;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;margin-bottom:14px}
 .door b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.01em;max-width:13em}
 .door span{display:block;margin-top:10px;font-size:15px}
-.door.bt{background:#eeeae3;color:#111;border:1.5px solid #111;box-shadow:6px 6px 0 #f4c08e}
-.door.bt small{background:#f4c08e;transform:rotate(-1.5deg)}
-.door.bt b{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-weight:700}
+.door.bt{background:#fff;color:#16191c;border:2px solid #16191c;border-radius:3px;font-family:"Public Sans",system-ui,sans-serif}
+.door.bt small{background:#16191c;color:#fff;border-radius:2px;font:650 13px/1 "Public Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:6px 9px}
+.door.bt b{font-family:"Archivo","Arial Narrow",sans-serif;font-weight:720;font-stretch:84%;letter-spacing:-.005em;font-size:clamp(28px,3vw,38px)}
+.door.bt span{color:#3d434a}
 .door.fs{background:#fbfaf7;color:#161715;border:1px solid #dcd9d0;border-top:2px solid #161715;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;padding-right:96px}
 .door.fs small{color:#696962;padding:0;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none}
 .door.fs b{font-weight:750;letter-spacing:-.025em}
@@ -76,7 +78,7 @@ p{margin:0 0 14px;max-width:68ch}
 .board svg line{stroke:var(--mute);stroke-width:1.5}
 .board svg line.dash{stroke-dasharray:5 5}
 .elabel{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;padding:5px 8px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
-.bt .elabel{background:#111;color:#f4c08e;border-color:#111}
+.bt .elabel{font-family:var(--bt-body);font-weight:600;letter-spacing:0;border-radius:2px;background:var(--panel);color:var(--ink);border-color:var(--ink)}
 .fs .elabel{font-family:var(--fs-sans);font-weight:600;letter-spacing:0;background:var(--panel);color:var(--brass-ink);border-color:var(--rule)}
 .node{position:relative;z-index:1;font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1.5px solid var(--ink);padding:10px 12px;cursor:pointer;min-height:64px}
 .node b{display:block;font-size:15px;line-height:1.2}
@@ -101,22 +103,30 @@ ul.rows li:first-child{border-top:0;padding-top:0}
 .rel ul.rows b span{display:block;font-weight:400;font-size:14px}
 @media (max-width:560px){.rel ul.rows li{grid-template-columns:minmax(0,1fr);gap:2px}.rel ul.rows b span{display:inline;margin-left:8px}}
 
-/* BenchTrail: workshop look */
-.bt{--boardbg:#e4dfd6;font-family:"IBM Plex Sans",system-ui,sans-serif}
-.bt h2,.bt h3,.bt .node b,.bt .feat b{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.01em}
-.bt h2{font-size:clamp(36px,5vw,64px);line-height:1}
-.bt .label,.bt .detail .k{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;background:#f4c08e;color:#111;padding:7px 10px;transform:rotate(-1.2deg)}
-.bt .detail .k{align-self:flex-start}
-.bt .btn{border-color:var(--ink)}
-.bt .btn.solid{background:var(--acc);color:var(--onacc)}
-.bt .feat{border-radius:0;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);padding-top:30px;border:0;box-shadow:inset 0 0 0 1px var(--rule)}
-.bt .feat::before{content:"";position:absolute;top:11px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;border:1.5px solid var(--rule)}
-.bt .card{border-radius:4px}
-.bt .board{background:var(--boardbg);border-radius:4px}
-.bt .node{border-radius:10px;box-shadow:4px 4px 0 #f4c08e}
-.bt .pills span{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;background:var(--panel)}
-html[data-zone=bt] .bt{--boardbg:light-dark(#e4dfd6,#2a251e)}
+/* BenchTrail: benchtrail.com's look (BenchTrail DECISIONS #176). A shop's paperwork set like a tool catalog:
+   ruled lines, square corners, Archivo for headings and Public Sans for text, no accent color: tags are filled with ink. */
+.bt{--boardbg:var(--bg2);font-family:var(--bt-body)}
+.bt h2,.bt h3,.bt .node b,.bt .feat b,.bt ul.rows b{font-family:var(--bt-head);font-weight:720;font-stretch:84%;letter-spacing:-.005em}
+.bt h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02}
+.bt h3{font-size:20px;line-height:1.2;font-stretch:90%}
+.bt .tag{color:var(--ink2)}
+.bt .label{font:550 15px/1.3 var(--bt-body);color:var(--mute)}
+.bt .detail .k{align-self:flex-start;font:650 13px/1 var(--bt-body);background:var(--ink);color:var(--onacc);border-radius:2px;padding:6px 9px}
+.bt .btn{border-radius:3px;border-width:2px;border-color:var(--ink);font:650 17px/1 var(--bt-body);min-height:48px;padding:0 22px}
+.bt .btn.solid{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.bt .card{border-radius:3px;border-top:2px solid var(--ink)}
+.bt .feat{border-radius:0;border:0;border-top:1px solid var(--rule);background:transparent;padding:14px 0 4px}
+.bt .feat b{font-size:18px}
+.bt .board{background:var(--boardbg);border-radius:3px;border-color:var(--rule)}
+.bt .node{border-radius:3px;border:1px solid var(--ink)}
+.bt .node[aria-pressed=true]{background:var(--ink);color:var(--onacc)}
+.bt .node[aria-pressed=true] small{color:inherit;opacity:.8}
+.bt .pills span{font-size:14px;border-radius:2px;background:var(--bg2);border-color:var(--rule)}
+.bt ul.rows b{font-size:17px}
 .bt .problem p:first-of-type{font-size:18px}
+.browser{background:var(--bg2);border:1px solid var(--rule);border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.browser img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.bt .shots figcaption{color:var(--ink2)}
 
 /* Farside: farsideapp.com's look. Light paper by default, charcoal when the system is dark,
    the system font, and the app icon's black and brass (Farside DECISIONS #88). */
@@ -180,7 +190,7 @@ html[data-zone=bt] .bt{--boardbg:light-dark(#e4dfd6,#2a251e)}
 .mx td small{display:block;color:var(--mute);font-size:13px}
 .mx tr.off{display:none}
 .tick{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:14px}
-.tick.bt{background:#f4c08e;color:#111;border:1.5px solid #111;border-radius:6px}
+.tick.bt{background:#16191c;color:#fff;border:1px solid #16191c;border-radius:3px;font-family:"Archivo","Arial Narrow",sans-serif}
 .tick.fs{background:#121413;color:#c8ae6f;border:1px solid #121413;border-radius:7px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
 .legend{font-size:13px;color:var(--mute);margin:10px 0 0}
 .scroll{overflow-x:auto}

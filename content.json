@@ -51,7 +51,7 @@
     "href": "#benchtrail",
     "label": "Service software for bike and ski shops",
     "title": "BenchTrail",
-    "sub": "Next.js, Supabase and Postgres security. In a shop pilot."
+    "sub": "Next.js, Supabase and Postgres security. Shop Ready."
    },
    {
     "key": "fs",
@@ -252,6 +252,32 @@
      "style": ""
     }
    ],
+   "shotsTitle": "The BenchTrail demo",
+   "shotsFrame": "browser",
+   "shots": [
+    {
+     "src": "img/benchtrail/history-960.webp",
+     "srcset": [
+      { "src": "img/benchtrail/history-960.webp", "w": 960 },
+      { "src": "img/benchtrail/history-1600.webp", "w": 1600 }
+     ],
+     "width": 1600,
+     "height": 1000,
+     "alt": "The equipment page for a demo customer's skis: storage history, then service history with one full tune picked up and a full tune and release check ready for pickup.",
+     "caption": "Every piece of equipment keeps its own record, so last season's work is one click away."
+    },
+    {
+     "src": "img/benchtrail/ticket-720.webp",
+     "srcset": [
+      { "src": "img/benchtrail/ticket-720.webp", "w": 720 },
+      { "src": "img/benchtrail/ticket-1200.webp", "w": 1200 }
+     ],
+     "width": 1200,
+     "height": 750,
+     "alt": "A demo ticket with a red Late banner, status In progress, and work lines with a full tune signed off by the tech who did it.",
+     "caption": "A ticket tracks each line of work from drop-off to pickup."
+    }
+   ],
    "problemTitle": "The problem",
    "problem": [
     "Many independent shops track repairs on paper tags, a whiteboard and a point-of-sale system that was never built for service. Nobody can see what was done to gear last season, the schedule can be hard to track, and \"is it ready?\" means a walk to the back.",
@@ -406,6 +432,24 @@
    "scopeTitle": "What is out of scope:",
    "scope": "BenchTrail is not a point of sale, payments, inventory or rental management system. Shops keep their POS, and BenchTrail does service well. Saying no to all of these kept a solo project shippable. If shops start asking for more, I can begin to work on those features in a separate, integrated, product.",
    "status": "Shipping in small numbered releases toward 1.0 for pilot shops.",
+   "releasesTitle": "Recent releases",
+   "releases": [
+    {
+     "version": "0.6.7",
+     "date": "7 Dec 2026",
+     "text": "Fixes from the first hands-on UX review, done as the lowest access level: Back to the board on every ticket, faster ticked lines, a calmer ready-by calendar, and an open ticket can now take on or give up a customer's equipment."
+    },
+    {
+     "version": "0.6.6",
+     "date": "29 Nov 2026",
+     "text": "Redesign phase 1: intake loses its stepper and puts what the customer says up top, the ticket page shows last contact and a shorter Activity, and the customer page leads with their equipment."
+    },
+    {
+     "version": "0.6.5",
+     "date": "29 Nov 2026",
+     "text": "Shops can add and rename their own equipment types, closing out 0.6: bindings and boots as equipment, brands, and binding certifications matched to the brand."
+    }
+   ],
    "label": "Service software for bike and ski shops"
   },
   {
