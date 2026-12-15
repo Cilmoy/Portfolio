@@ -18,7 +18,7 @@ function prodHtml(p, locked) {
   const inner = `<div class="wrap">
     <div class="ph"><div>${p.icon ? `<div class="apphead"><img src="${safeHref(p.icon.src)}" alt="${esc(p.icon.alt)}" width="64" height="64"><span class="label">${esc(p.label)}</span></div>` : `<span class="label">${esc(p.label)}</span>`}<h2 id="${esc(p.key)}h">${esc(p.name)}<span class="mute">${esc(p.headlineRest)}</span></h2><p class="tag">${esc(p.tagline)}</p></div>
       <div class="cta">${p.links.map((b, i) => btn({ ...b, style: i === 0 ? "solid" : "" }, i)).join("")}</div></div>
-    ${p.shots && p.shots.length ? `<div class="shots" role="group" aria-label="${esc(p.shotsTitle || p.name)}">${list(p.shots, s => `<figure><div class="ipad"><img src="${safeHref(s.src)}" alt="${esc(s.alt)}" width="1600" height="1117" loading="lazy" decoding="async"></div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`)}</div>` : ""}
+    ${p.shots && p.shots.length ? `<div class="shots" role="group" aria-label="${esc(p.shotsTitle || p.name)}">${list(p.shots, s => `<figure><div class="${p.shotsFrame === "browser" ? "browser" : "ipad"}"><img src="${safeHref(s.src)}"${s.srcset ? ` srcset="${s.srcset.map(x => `${safeHref(x.src)} ${+x.w}w`).join(", ")}" sizes="(max-width: 600px) 100vw, 45vw"` : ""} alt="${esc(s.alt)}" width="${+s.width || 1600}" height="${+s.height || 1117}" loading="lazy" decoding="async"></div>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`)}</div>` : ""}
     <div class="grid2"><div class="card problem"><h3>${esc(p.problemTitle)}</h3>${list(p.problem, t => `<p>${esc(t)}</p>`)}
       <h3 style="margin-top:18px">${esc(p.roleTitle)}</h3><p style="margin:0">${esc(p.role)}</p></div>
       <div><h3 style="margin-bottom:12px">${esc(p.featuresTitle)}</h3><div class="feats">${list(p.features, f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.text)}</p></div>`)}</div></div></div>
@@ -26,6 +26,8 @@ function prodHtml(p, locked) {
     <div class="stack3"><div class="card" id="${esc(p.key)}-stack"><h3>${esc(p.stackTitle)}</h3><div class="pills">${list(p.stack, s => `<span>${esc(s)}</span>`)}</div></div>
       <div class="card" id="${esc(p.key)}-tests"><h3>${esc(p.testsTitle)}</h3><ul class="rows">${list(p.tests, t => `<li><b>${esc(t.title)}</b><span>${esc(t.text)}</span></li>`)}</ul></div>
       <div class="card" id="${esc(p.key)}-scope"><h3>${esc(p.scopeTitle)}</h3><p>${esc(p.scope)}</p><p class="mute" style="margin:0">${esc(p.status)}</p></div></div>
+    ${p.releases && p.releases.length ? `<div class="card rel" id="${esc(p.key)}-releases"><div class="relhead"><h3>${esc(p.releasesTitle)}</h3>${p.releasesLink ? `<a href="${safeHref(p.releasesLink.href)}">${esc(p.releasesLink.label)}</a>` : ""}</div>
+      <ul class="rows">${list(p.releases, r => `<li><b>${esc(r.version)}<span class="mute">${esc(r.date)}</span></b><span>${esc(r.text)}</span></li>`)}</ul></div>` : ""}
   </div>`;
   const gate = g ? `<div class="gate"><div class="dlg" role="dialog" aria-labelledby="${esc(p.key)}-gt" aria-describedby="${esc(p.key)}-gb">
       <div class="who">${p.icon ? `<img class="ic" src="${safeHref(p.icon.src)}" alt="" width="52" height="52">` : `<div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div>`}<h3 id="${esc(p.key)}-gt">${esc(g.title)}</h3></div>
